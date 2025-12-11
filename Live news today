@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Live News Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f2f2f2;
+        margin:0;
+        padding:0;
+    }
+    header{
+        background:#222;
+        color:#fff;
+        padding:15px;
+        text-align:center;
+        font-size:25px;
+        font-weight:bold;
+    }
+    .news-box{
+        width:90%;
+        margin:15px auto;
+        background:#fff;
+        padding:15px;
+        border-radius:10px;
+        box-shadow:0 0 10px #999;
+    }
+    .title{
+        font-size:20px;
+        font-weight:bold;
+        color:#333;
+    }
+    .desc{
+        font-size:15px;
+        margin-top:5px;
+        color:#555;
+    }
+</style>
+</head>
+
+<body>
+
+<header>🌍 Live News Updates</header>
+<div id="news-container"></div>
+
+<script>
+// Using RSS feed → Converted JSON → No API KEY needed
+const rssURL = "https://api.rss2json.com/v1/api.json?rss_url=https://www.geo.tv/rss/1/0";
+
+async function loadNews() {
+    try {
+        const res = await fetch(rssURL);
+        const data = await res.json();
+
+        const box = document.getElementById("news-container");
+        box.innerHTML = "";  // Clear previous news
+
+        data.items.forEach(news => {
+            box.innerHTML += `
+                <div class="news-box">
+                    <div class="title">${news.title}</div>
+                    <div class="desc">${news.description}</div>
+                </div>
+            `;
+        });
+
+    } catch (error) {
+        document.getElementById("news-container").innerHTML =
+            "<p style='padding:20px;color:red;'>❌ News not loading...</p>";
+    }
+}
+
+loadNews();
+</script>
+
+</body>
+</html>
